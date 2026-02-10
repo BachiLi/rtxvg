@@ -159,7 +159,7 @@ let t_total = now()
 let t_setup = now()
 guard let device       = MTLCreateSystemDefaultDevice() else { fatalError("No Metal device") }
 guard let commandQueue = device.makeCommandQueue()      else { fatalError("No command queue") }
-guard let library      = device.makeDefaultLibrary()    else { fatalError("No default library") }
+guard let library      = try? device.makeDefaultLibrary(bundle: .module) else { fatalError("No default library") }
 
 guard let kernelFunction = library.makeFunction(name: "raytrace") else {
     fatalError("Could not find raytrace kernel")

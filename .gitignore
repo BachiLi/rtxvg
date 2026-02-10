@@ -62,6 +62,6 @@ fastlane/screenshots/**/*.png
 fastlane/test_output
 
 *.air
-rtxvg
 output.png
 default.metallib
+./.build/*
